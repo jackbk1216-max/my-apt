@@ -407,8 +407,8 @@ function judge(g){if(g==null)return '<span class="sub">비교 불가</span>';
   return `<div class="card core"><h2>⭐ ${esc(c.name)} <span class="sub">핵심 단지</span></h2>
   <div class="mini"><div><span class="sub">현재 매물</span><b>${c.items.length}건</b></div><div><span class="sub">급매 후보</span><b style="color:#c2410c">${urg.length}건</b></div><div><span class="sub">최근 1년 실거래</span><b>${n1}건</b></div>${lt?`<div><span class="sub">가장 최근 거래</span><b>${E(lt.amount)}</b><span class="sub">${lt.ymd.slice(2)} · ${lt.pyeong}평 ${esc(lt.floor)}층</span></div>`:''}</div>
   ${(()=>{const T=c.trades.slice(0,6);if(!T.length)return '';const now=Date.now();
-   const rows=T.map((t,k)=>{const days=Math.max(0,Math.round((now-new Date(t.ymd).getTime())/864e5)),ty0=c.types.find(x=>x.py==t.pyeong),ask=ty0&&ty0.min,df=ask?(ask-t.amount)/t.amount*100:null,
-    pv=c.trades.slice(k+1).find(x=>x.pyeong==t.pyeong),ch=pv?(t.amount-pv.amount)/pv.amount*100:null;
+   const rows=T.map((t,k)=>{const days=Math.max(0,Math.round((now-new Date(t.ymd).getTime())/864e5)),ty0=c.types.find(x=>x.py==t.pyeong),ask=ty0&&ty0.min,df=ask?Math.round((ask-t.amount)/t.amount*1000)/10:null,
+    pv=c.trades.slice(k+1).find(x=>x.pyeong==t.pyeong),ch=pv?Math.round((t.amount-pv.amount)/pv.amount*1000)/10:null;
     return `<tr><td>${t.ymd.slice(2)} <span class="sub">${days}일 전</span></td><td><b>${t.pyeong}평</b> <span class="sub">${t.area}㎡</span></td><td>${esc(t.floor)}층</td><td><b style="font-size:15px">${E(t.amount)}</b></td><td>${ch==null?'<span class="sub">-</span>':pct(ch)}</td><td>${ask?E(ask):'<span class="sub">매물 없음</span>'}</td><td>${df==null?'':pct(df)}</td></tr>`}).join('');
    return `<div style="margin:10px 0 4px"><b>🧾 최근 실거래</b> <span class="sub">국토부 신고 기준 · 신고 지연으로 최근 1~2주 거래는 아직 안 보일 수 있음</span></div><div class="scroll"><table><tr><th>계약일</th><th>평형(전용)</th><th>층</th><th>실거래가</th><th>직전 같은평형 대비</th><th>현재 최저호가</th><th>호가-실거래</th></tr>${rows}</table></div>`})()}
   <div class="scroll" style="margin-top:10px"><table><tr><th>평형</th><th>현재 최저호가</th><th>중앙값</th><th>매물</th><th>최근 실거래</th><th>최근3건 평균</th><th>1년 범위</th><th>호가 vs 실거래</th><th>1년 최고 대비</th><th>최근 3개월</th></tr>`+
