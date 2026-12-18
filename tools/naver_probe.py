@@ -8,7 +8,7 @@ s.headers.update({"User-Agent": UA, "Accept": "application/json, text/plain, */*
                   "Accept-Language": "ko-KR,ko;q=0.9", "Origin": B, "Referer": B + "/"})
 ok = True
 try:
-    r = s.post(B + "/front-api/v1/complex/article/list", timeout=25,
+    r = s.post(B + "/front-api/v1/complex/article/list", timeout=60,
                headers={"Referer": f"{B}/complexes/3299"},
                json={"complexNumber": 3299, "tradeTypes": ["A1"], "pyeongTypes": [], "dongNumbers": [],
                      "userChannelType": "PC", "articleSortType": "PRICE_ASC", "isNegotiable": False,
@@ -20,5 +20,9 @@ try:
         print("body head:", r.text[:300]); ok = False
 except Exception as e:
     print("article/list error", e); ok = False
+try:
+    print("naver main", requests.get("https://land.naver.com/", headers={"User-Agent": UA}, timeout=30).status_code)
+except Exception as e:
+    print("naver main error", e)
 print("RESULT:", "OK" if ok else "BLOCKED")
 sys.exit(0 if ok else 1)
